@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta property="og:title" content="우리 아이 밥상">
+<meta property="og:description" content="월령별 이유식 &amp; 유아식 반찬 AI 추천 🍼🥄">
+<title>우리 아이 밥상</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+:root{--cream:#FFFDF7;--peach:#FFE8D6;--peach-deep:#FFCBA4;--mint:#B8E8D0;--mint-deep:#7ECBA1;--sky:#BDE0FE;--sky-deep:#89C4F4;--lavender:#D8C8F0;--coral:#FF8A80;--coral-deep:#E85D50;--lemon:#FFF3B0;--lemon-deep:#FFE066;--brown:#5D4037;--brown-light:#8D6E63;--brown-pale:#D7CCC8;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:var(--cream);font-family:'Gaegu','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--brown);overflow-x:hidden}
+.wave-top{position:fixed;top:0;left:0;right:0;height:180px;z-index:0;pointer-events:none;background:linear-gradient(135deg,var(--peach) 0%,var(--lemon) 50%,var(--mint) 100%);border-radius:0 0 50% 50%/0 0 40px 40px;opacity:0.6}
+.container{max-width:440px;margin:0 auto;padding:20px 20px 50px;position:relative;z-index:1}
+.header{text-align:center;padding:20px 0 10px}
+.header-icon{width:80px;height:80px;margin:0 auto 8px;background:var(--white);border-radius:50%;box-shadow:0 4px 20px rgba(93,64,55,0.1);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px dashed var(--peach-deep)}
+.header-title{font-size:28px;font-weight:700;color:var(--brown);letter-spacing:1px}
+.header-sub{font-size:14px;color:var(--brown-light);margin-top:2px}
+.progress-wrap{display:flex;align-items:center;gap:8px;margin:16px 0 20px;padding:0 10px}
+.progress-label{font-size:12px;color:var(--brown-light);white-space:nowrap;font-weight:700}
+.progress-bar{flex:1;height:8px;background:var(--brown-pale);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.4s;background:linear-gradient(90deg,var(--mint-deep),var(--sky-deep))}
+.section-title{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px}
+.section-sub{font-size:13px;color:var(--brown-light);text-align:center;margin-bottom:18px}
+.age-scroll{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.age-scroll::-webkit-scrollbar{display:none}
+.age-card{flex:0 0 130px;scroll-snap-align:center;background:var(--white);border-radius:20px;padding:18px 12px;text-align:center;border:3px solid transparent;box-shadow:0 3px 12px rgba(93,64,55,0.08);cursor:pointer;touch-action:manipulation;transition:all 0.25s;-webkit-appearance:none}
+.age-card:active{transform:scale(0.95)}
+.age-card:nth-child(1){border-color:var(--peach);background:linear-gradient(180deg,#FFF5ED,var(--white))}
+.age-card:nth-child(2){border-color:var(--lemon-deep);background:linear-gradient(180deg,#FFFCE8,var(--white))}
+.age-card:nth-child(3){border-color:var(--mint);background:linear-gradient(180deg,#EDFAF2,var(--white))}
+.age-card:nth-child(4){border-color:var(--sky);background:linear-gradient(180deg,#EDF5FF,var(--white))}
+.age-card:nth-child(5){border-color:var(--lavender);background:linear-gradient(180deg,#F3EDFF,var(--white))}
+.age-card:nth-child(6){border-color:var(--coral);background:linear-gradient(180deg,#FFF0EE,var(--white))}
+.age-emoji{font-size:36px;margin-bottom:6px;display:block}
+.age-label{font-size:15px;font-weight:700;display:block}
+.age-months{font-size:11px;color:var(--brown-light);margin-top:2px;display:block}
+.bubble-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 8px}
+.bubble{padding:10px 18px;border-radius:25px;font-size:14px;font-weight:700;border:2.5px solid var(--brown-pale);background:var(--white);cursor:pointer;touch-action:manipulation;transition:all 0.2s;-webkit-appearance:none;color:var(--brown);box-shadow:0 2px 8px rgba(93,64,55,0.06)}
+.bubble:active{transform:scale(0.95)}
+.bubble.on{border-color:var(--coral);background:var(--coral);color:var(--white);box-shadow:0 3px 12px rgba(255,138,128,0.3)}
+.pref-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pref-card{background:var(--white);border-radius:18px;padding:16px 8px;text-align:center;cursor:pointer;touch-action:manipulation;border:2.5px solid transparent;transition:all 0.2s;box-shadow:0 2px 10px rgba(93,64,55,0.06);-webkit-appearance:none}
+.pref-card:active{transform:scale(0.95)}
+.pref-card:nth-child(1){border-color:var(--mint)}
+.pref-card:nth-child(2){border-color:var(--coral)}
+.pref-card:nth-child(3){border-color:var(--mint)}
+.pref-card:nth-child(4){border-color:var(--sky)}
+.pref-card:nth-child(5){border-color:var(--lemon-deep)}
+.pref-card:nth-child(6){border-color:var(--lavender)}
+.pref-emoji{font-size:30px;display:block;margin-bottom:4px}
+.pref-label{font-size:13px;font-weight:700}
+.action-btn{display:block;width:100%;padding:16px;border-radius:16px;border:none;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;margin-top:18px;transition:all 0.2s;font-family:inherit}
+.action-btn:active{transform:scale(0.98)}
+.btn-mint{background:var(--mint-deep);color:var(--white);box-shadow:0 4px 16px rgba(126,203,161,0.4)}
+.btn-coral{background:var(--coral);color:var(--white);box-shadow:0 4px 16px rgba(255,138,128,0.4)}
+.btn-sky{background:var(--sky-deep);color:var(--white);box-shadow:0 4px 16px rgba(137,196,244,0.4)}
+.back-link{display:block;text-align:center;margin-top:14px;color:var(--brown-light);font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;border:none;background:none;-webkit-appearance:none;padding:8px;font-family:inherit}
+.loading-area{text-align:center;padding:50px 0}
+.spoon-anim{display:inline-block;font-size:56px;animation:spoonW 0.6s ease-in-out infinite alternate}
+@keyframes spoonW{0%{transform:rotate(-15deg)}100%{transform:rotate(15deg)}}
+.loading-dots{margin-top:16px;font-size:18px;color:var(--brown-light)}
+.loading-dots span{animation:dotB 1.2s infinite}
+.loading-dots span:nth-child(2){animation-delay:0.2s}
+.loading-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes dotB{0%,100%{opacity:0.2}50%{opacity:1}}
+.result-card{background:var(--white);border-radius:22px;padding:18px;margin-bottom:14px;cursor:pointer;touch-action:manipulation;transition:all 0.2s;position:relative;overflow:hidden;box-shadow:0 3px 16px rgba(93,64,55,0.08)}
+.result-card:active{transform:scale(0.98)}
+.result-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.result-card:nth-child(odd)::before{background:linear-gradient(90deg,var(--peach-deep),var(--lemon-deep))}
+.result-card:nth-child(even)::before{background:linear-gradient(90deg,var(--mint),var(--sky))}
+.result-top{display:flex;align-items:center;gap:14px}
+.result-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.result-card:nth-child(1) .result-icon{background:linear-gradient(135deg,var(--peach),var(--lemon))}
+.result-card:nth-child(2) .result-icon{background:linear-gradient(135deg,var(--mint),var(--sky))}
+.result-card:nth-child(3) .result-icon{background:linear-gradient(135deg,var(--lavender),var(--sky))}
+.result-card:nth-child(4) .result-icon{background:linear-gradient(135deg,var(--lemon),var(--mint))}
+.result-name{font-size:17px;font-weight:700}
+.result-meta{font-size:12px;color:var(--brown-light);margin-top:1px}
+.result-arrow{margin-left:auto;font-size:18px;color:var(--brown-pale)}
+.result-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px}
+.badge-peach{background:var(--peach);color:#A0522D}
+.badge-mint{background:var(--mint);color:#2E7D52}
+.badge-sky{background:var(--sky);color:#2E6BA0}
+.badge-lavender{background:var(--lavender);color:#6A4FA0}
+.detail-hero{text-align:center;padding:20px 0;background:linear-gradient(180deg,var(--peach) 0%,var(--cream) 100%);margin:-20px -20px 20px;padding:30px 20px 24px;border-radius:0 0 30px 30px}
+.detail-big-emoji{font-size:64px}
+.detail-title{font-size:24px;font-weight:700;margin-top:8px}
+.detail-subtitle{font-size:13px;color:var(--brown-light);margin-top:4px}
+.detail-block{background:var(--white);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(93,64,55,0.06)}
+.block-title{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ingredient-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--lemon);padding:6px 14px;border-radius:12px;font-size:13px;font-weight:700;color:var(--brown)}
+.cook-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.cook-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--mint-deep),var(--sky-deep));color:var(--white);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cook-text{font-size:14px;line-height:1.6;flex:1;padding-top:3px}
+.tip-card{background:linear-gradient(135deg,var(--sky),var(--mint));border-radius:16px;padding:16px;font-size:13px;line-height:1.7}
+.tip-card b{color:#2E5D3A}
+.warn-card{background:linear-gradient(135deg,var(--coral),var(--peach-deep));border-radius:16px;padding:16px;font-size:13px;line-height:1.7}
+.warn-card b{color:#8B2500}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.slide-in{animation:slideUp 0.35s ease-out}
+.hidden{display:none}
+.kakao-guide{display:none;min-height:100vh;background:var(--cream);font-family:'Gaegu',sans-serif;color:var(--brown);align-items:center;justify-content:center;text-align:center;padding:20px;flex-direction:column}
+</style>
+</head>
+<body>
+<div class="wave-top"></div>
+<div id="kakao-guide" class="kakao-guide">
+<div style="font-size:56px;margin-bottom:12px">🍼</div>
+<h2 style="font-size:22px;font-weight:700;margin-bottom:8px">우리 아이 밥상</h2>
+<p style="font-size:15px;color:var(--brown-light);margin-bottom:28px;line-height:1.6">카카오톡에서는 일부 기능이 제한돼요!<br>Safari에서 열어주세요 😊</p>
+<div style="background:var(--white);border-radius:20px;padding:24px 20px;max-width:300px;width:100%;box-shadow:0 4px 20px rgba(93,64,55,0.1)">
+<p style="font-size:16px;font-weight:700;margin-bottom:12px;color:var(--coral-deep)">Safari로 여는 방법</p>
+<p style="font-size:15px;color:var(--brown-light);line-height:2;margin:0">화면 하단 오른쪽<br><span style="font-size:24px">⬆️</span> 공유 버튼 터치<br>→ <b>"Safari로 열기"</b> 선택!</p>
+</div>
+</div>
+<div id="app" class="container">
+<div class="header">
+<div class="header-icon">🍼</div>
+<h1 class="header-title">우리 아이 밥상</h1>
+<p class="header-sub">월령별 이유식 &amp; 유아식 AI 맞춤 추천</p>
+</div>
+<div id="step0" class="slide-in">
+<div class="progress-wrap"><span class="progress-label">1 / 3</span><div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div></div>
+<h2 class="section-title">👶 우리 아이는요?</h2>
+<p class="section-sub">월령을 선택해주세요 → 옆으로 넘겨보세요!</p>
+<div class="age-scroll">
+<div class="age-card" onclick="pickAge('early')"><span class="age-emoji">🍼</span><span class="age-label">초기 이유식</span><span class="age-months">4~6개월</span></div>
+<div class="age-card" onclick="pickAge('mid')"><span class="age-emoji">🥣</span><span class="age-label">중기 이유식</span><span class="age-months">7~8개월</span></div>
+<div class="age-card" onclick="pickAge('late')"><span class="age-emoji">🥄</span><span class="age-label">후기 이유식</span><span class="age-months">9~11개월</span></div>
+<div class="age-card" onclick="pickAge('complete')"><span class="age-emoji">🍚</span><span class="age-label">완료기</span><span class="age-months">12~18개월</span></div>
+<div class="age-card" onclick="pickAge('toddler')"><span class="age-emoji">🧒</span><span class="age-label">유아식</span><span class="age-months">19~36개월</span></div>
+<div class="age-card" onclick="pickAge('kid')"><span class="age-emoji">👦</span><span class="age-label">유아 반찬</span><span class="age-months">3~5세</span></div>
+</div>
+</div>
+<div id="step1" class="hidden">
+<div class="progress-wrap"><span class="progress-label">2 / 3</span><div class="progress-bar"><div class="progress-fill" style="width:66%"></div></div></div>
+<h2 class="section-title">⚠️ 알레르기 체크!</h2>
+<p class="section-sub">해당되는 항목을 모두 눌러주세요</p>
+<div class="bubble-wrap">
+<div class="bubble" onclick="togAllergy(this,'없음')">😊 없음</div>
+<div class="bubble" onclick="togAllergy(this,'우유')">🥛 우유</div>
+<div class="bubble" onclick="togAllergy(this,'계란')">🥚 계란</div>
+<div class="bubble" onclick="togAllergy(this,'밀')">🌾 밀</div>
+<div class="bubble" onclick="togAllergy(this,'땅콩')">🥜 땅콩</div>
+<div class="bubble" onclick="togAllergy(this,'대두')">🫘 대두</div>
+<div class="bubble" onclick="togAllergy(this,'갑각류')">🦐 갑각류</div>
+<div class="bubble" onclick="togAllergy(this,'생선')">🐟 생선</div>
+<div class="bubble" onclick="togAllergy(this,'복숭아')">🍑 복숭아</div>
+</div>
+<button class="action-btn btn-mint" onclick="goStep(2)">다음으로 →</button>
+<button class="back-link" onclick="goStep(0)">← 다시 고르기</button>
+</div>
+<div id="step2" class="hidden">
+<div class="progress-wrap"><span class="progress-label">3 / 3</span><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+<h2 class="section-title">🍽️ 오늘은 어떤 밥상?</h2>
+<p class="section-sub">원하는 방향을 골라주세요!</p>
+<div class="pref-grid">
+<div class="pref-card" onclick="pickPref('balanced')"><span class="pref-emoji">⚖️</span><span class="pref-label">영양 균형</span></div>
+<div class="pref-card" onclick="pickPref('iron')"><span class="pref-emoji">💪</span><span class="pref-label">철분 보충</span></div>
+<div class="pref-card" onclick="pickPref('veggie')"><span class="pref-emoji">🥬</span><span class="pref-label">채소 위주</span></div>
+<div class="pref-card" onclick="pickPref('protein')"><span class="pref-emoji">🍖</span><span class="pref-label">단백질 UP</span></div>
+<div class="pref-card" onclick="pickPref('easy')"><span class="pref-emoji">⏰</span><span class="pref-label">간편 조리</span></div>
+<div class="pref-card" onclick="pickPref('new')"><span class="pref-emoji">✨</span><span class="pref-label">새로운 맛</span></div>
+</div>
+<button class="back-link" onclick="goStep(1)">← 뒤로 가기</button>
+</div>
+<div id="step3" class="hidden"><div class="loading-area"><div class="spoon-anim">🥄</div><p class="loading-dots"><span>맛</span><span>있</span><span>는</span> 메뉴를 고르는 중...</p></div></div>
+<div id="step4" class="hidden"></div>
+<div id="step5" class="hidden"></div>
+</div>
+<script>
+(function(){var u=navigator.userAgent||navigator.vendor||'';if(/KAKAOTALK/i.test(u)&&/iPhone|iPad|iPod/i.test(u)){document.getElementById('kakao-guide').style.display='flex';document.getElementById('app').style.display='none';}else if(/KAKAOTALK/i.test(u)){location.replace('kakaotalk://web/openExternal?url='+encodeURIComponent(location.href));}})();
+var curAge='',curAlrg=[],curPref='',curResults=[];
+var AGE_LABELS={early:'초기 이유식 (4~6개월)',mid:'중기 이유식 (7~8개월)',late:'후기 이유식 (9~11개월)',complete:'완료기 (12~18개월)',toddler:'유아식 (19~36개월)',kid:'유아 반찬 (3~5세)'};
+var RECIPES={
+early:[
+{name:'쌀미음',emoji:'🍚',cat:'곡류',ingredients:['쌀가루 10g','물 100ml'],time:'10분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 1주일 (큐브 소분)',nutrition:'탄수화물 위주, 소화 부담 최소',steps:['쌀가루 10g과 물 100ml을 냄비에 넣고 잘 섞어주세요','약한 불에서 나무주걱으로 천천히 저어가며 5분간 끓여주세요','불을 끄고 체에 한번 걸러 덩어리를 제거해주세요','미지근하게 식힌 후 숟가락으로 떠먹여주세요'],tip:'처음 시작하는 이유식으로 가장 안전해요. 하루 1회, 1~2숟가락부터 시작하고 3일간 같은 재료로 알레르기 반응을 확인하세요. 농도는 모유/분유처럼 묽게 시작해서 점차 걸쭉하게 조절해주세요.',tags:['영양균형','간편'],allergy:[],pref:['balanced','easy'],iron:false},
+{name:'고구마미음',emoji:'🍠',cat:'채소',ingredients:['고구마 30g (작은 것 1/4개)','쌀가루 5g','물 100ml'],time:'15분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주 (아이스큐브 트레이)',nutrition:'비타민A, 식이섬유, 탄수화물',steps:['고구마를 껍질 벗기고 1cm 두께로 썰어 15분간 푹 삶아주세요','뜨거울 때 포크로 곱게 으깨주세요','쌀가루 5g과 물 100ml을 넣고 약불에서 5분간 저어가며 끓여주세요','체에 한번 걸러 부드러운 농도로 만든 후 식혀주세요'],tip:'단맛이 있어 아이가 잘 먹어요. 변비 예방에도 좋답니다! 처음엔 쌀미음에 고구마를 소량 섞어 맛을 익히게 해주세요. 호박고구마가 밤고구마보다 부드러워서 초기 이유식에 더 적합해요.',tags:['채소','간편'],allergy:[],pref:['veggie','easy','balanced'],iron:false},
+{name:'브로콜리미음',emoji:'🥦',cat:'채소',ingredients:['브로콜리 꽃 부분 20g','쌀가루 5g','물 100ml'],time:'15분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'비타민C, 철분, 칼슘, 엽산',steps:['브로콜리 꽃 부분만 떼어 흐르는 물에 깨끗이 씻어주세요','끓는 물에 3분간 삶아 부드럽게 만들어주세요','핸드블렌더로 곱게 갈아주세요','쌀가루 5g, 물 100ml과 섞어 약불에서 5분간 끓여 체에 걸러주세요'],tip:'철분과 비타민C가 풍부해요! 줄기보다 꽃 부분이 부드럽고 영양이 집중되어 있어요. 초록색에 거부감이 있으면 고구마미음에 소량 섞어 시작하세요.',tags:['철분','채소'],allergy:[],pref:['iron','veggie','balanced'],iron:true},
+{name:'소고기미음',emoji:'🥩',cat:'단백질',ingredients:['소고기 안심 20g','쌀가루 5g','물 120ml'],time:'20분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주 (큐브 소분 권장)',nutrition:'철분, 아연, 단백질, 비타민B12',steps:['소고기 안심을 찬물에 30분 담가 핏물을 빼주세요','끓는 물에 10분간 삶아 익혀주세요','핸드블렌더로 물 약간과 함께 곱게 갈아주세요','쌀가루 5g, 물 120ml과 섞어 약불에서 8분간 저으며 끓인 후 체에 걸러주세요'],tip:'6개월부터 체내 철분 저장량이 줄어들기 때문에 철분 보충이 매우 중요해요! 소고기는 헴철이 풍부해서 흡수율이 높아요. 안심 또는 우둔살이 초기 이유식에 적합하고, 지방이 적어 소화에도 좋아요.',tags:['철분','단백질'],allergy:[],pref:['iron','protein','balanced'],iron:true},
+{name:'감자미음',emoji:'🥔',cat:'채소',ingredients:['감자 40g (작은 것 1/3개)','쌀가루 5g','물 100ml'],time:'15분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'비타민C, 칼륨, 탄수화물',steps:['감자를 껍질 벗기고 1cm 두께로 썰어주세요','끓는 물에 15분간 푹 삶아 포크로 찔러보아 부드러우면 건져주세요','뜨거울 때 으깨고 쌀가루, 물과 함께 약불에서 끓여주세요','체에 걸러 부드러운 농도로 만들어주세요'],tip:'알레르기 위험이 매우 낮아 초기 이유식에 안전해요. 싹이 난 부분은 솔라닌 독소가 있으니 반드시 제거하세요. 감자는 조리 후 시간이 지나면 색이 변할 수 있는데 품질에는 문제없어요.',tags:['영양균형','간편'],allergy:[],pref:['balanced','easy'],iron:false},
+{name:'애호박미음',emoji:'🫛',cat:'채소',ingredients:['애호박 30g','쌀가루 5g','물 100ml'],time:'12분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'비타민C, 칼륨, 수분',steps:['애호박을 껍질을 벗기고 씨 부분을 제거해주세요','1cm 두께로 썰어 끓는 물에 5분간 삶아주세요','핸드블렌더로 곱게 갈아주세요','쌀가루, 물과 섞어 약불에서 5분간 끓여 체에 걸러주세요'],tip:'소화가 잘 되고 순한 맛이에요. 수분이 많아 변비 예방에도 도움이 돼요. 껍질 근처에 영양이 많지만 초기에는 껍질과 씨를 제거하고, 중기 이후 점차 포함시켜주세요.',tags:['채소','간편'],allergy:[],pref:['veggie','easy'],iron:false},
+{name:'당근미음',emoji:'🥕',cat:'채소',ingredients:['당근 30g','쌀가루 5g','물 100ml'],time:'20분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'베타카로틴(비타민A), 식이섬유',steps:['당근을 껍질 벗기고 얇게 썰어주세요','끓는 물에 15분 이상 푹 삶아 무르게 만들어주세요','핸드블렌더로 곱게 갈아주세요','쌀가루, 물과 섞어 약불에서 5분간 끓여 체에 걸러주세요'],tip:'베타카로틴이 풍부하고 자연 단맛이 있어 아이가 좋아해요. 기름과 함께 조리하면 베타카로틴 흡수율이 높아지므로, 중기 이후에는 참기름 한 방울 추가해보세요.',tags:['채소','영양균형'],allergy:[],pref:['veggie','balanced'],iron:false},
+{name:'청경채미음',emoji:'🥬',cat:'채소',ingredients:['청경채 잎 15g','쌀가루 5g','물 100ml'],time:'12분',serving:'1회분 (약 80ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'칼슘, 철분, 비타민K, 엽산',steps:['청경채의 부드러운 잎 부분만 떼어주세요','끓는 물에 2분간 데쳐주세요','찬물에 헹궈 물기를 짜고 핸드블렌더로 곱게 갈아주세요','쌀가루, 물과 함께 약불에서 5분간 끓여 체에 걸러주세요'],tip:'칼슘과 철분이 풍부한 채소예요. 쌉쌀한 맛이 있으니 고구마나 감자 미음에 소량 섞어 시작하면 거부감이 줄어요.',tags:['철분','채소'],allergy:[],pref:['iron','veggie'],iron:true}
+],
+mid:[
+{name:'소고기감자죽',emoji:'🥩',cat:'단백질',ingredients:['소고기 안심 20g','감자 30g','불린 쌀 30g','물 200ml'],time:'25분',serving:'1회분 (약 150ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 단백질, 비타민C, 탄수화물',steps:['소고기를 찬물에 담가 핏물을 빼고 2~3mm 크기로 잘게 다져주세요','감자를 껍질 벗기고 5mm 큐브로 썰어 5분간 삶아주세요','냄비에 참기름을 살짝 두르고 소고기를 먼저 볶아주세요','불린 쌀과 물 200ml을 넣고 중불에서 끓이다가 약불로 줄여 15분간 저어가며 끓여주세요','감자를 넣고 5분 더 끓인 후 숟가락으로 살짝 으깨 알갱이감을 조절해주세요'],tip:'중기부터는 알갱이가 있는 죽으로 넘어가요! 처음엔 곱게 다진 재료로 시작해서, 아이가 적응하면 크기를 조금씩 키워주세요. 소고기는 한 번에 많이 다져 소분 냉동하면 편해요.',tags:['철분','단백질'],allergy:[],pref:['iron','protein','balanced'],iron:true},
+{name:'닭가슴살채소죽',emoji:'🍗',cat:'단백질',ingredients:['닭가슴살 20g','당근 15g','양파 10g','불린 쌀 30g','물 200ml'],time:'25분',serving:'1회분 (약 150ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'단백질, 비타민A, 탄수화물',steps:['닭가슴살을 찬물에 넣고 끓여 10분간 삶은 뒤 잘게 찢어주세요 (삶은 물은 육수로 활용)','당근, 양파를 2~3mm로 잘게 다져주세요','냄비에 불린 쌀과 닭육수 200ml을 넣고 중불에서 끓여주세요','약불로 줄여 10분 끓인 후 닭가슴살과 채소를 넣고 5분 더 끓여주세요','숟가락으로 저어 농도를 확인하고 되직하면 물을 추가해주세요'],tip:'저지방 고단백! 닭가슴살 삶은 물(육수)을 활용하면 감칠맛이 더해져요. 처음 닭고기를 줄 때는 소량만 넣어 3일간 알레르기 반응을 확인하세요.',tags:['단백질','영양균형'],allergy:[],pref:['protein','balanced'],iron:false},
+{name:'시금치달걀죽',emoji:'🥬',cat:'채소',ingredients:['시금치 잎 15g','달걀 노른자 1개','불린 쌀 30g','물 200ml'],time:'20분',serving:'1회분 (약 150ml)',storage:'냉장 당일 소진 권장 (달걀 포함)',nutrition:'철분, 엽산, 단백질, 비타민A',steps:['시금치를 끓는 물에 30초 데쳐 찬물에 헹궈주세요','물기를 꼭 짜고 2~3mm로 잘게 다져주세요','달걀을 완숙으로 삶아 노른자만 분리해 포크로 곱게 으깨주세요','냄비에 불린 쌀과 물을 넣고 죽을 끓인 후 시금치와 노른자를 넣고 3분 더 끓여주세요'],tip:'달걀은 노른자부터 시작하세요! 흰자는 알레르기 위험이 있어 돌 이후에 시도하는 것이 안전해요. 시금치의 수산(옥살산)은 데치면 대부분 제거돼요.',tags:['철분','채소'],allergy:['계란'],pref:['iron','veggie','balanced'],iron:true},
+{name:'두부채소죽',emoji:'🧈',cat:'단백질',ingredients:['연두부 30g','애호박 20g','당근 10g','불린 쌀 30g','물 200ml'],time:'20분',serving:'1회분 (약 150ml)',storage:'냉장 1일 / 냉동 1주',nutrition:'식물성 단백질, 칼슘, 비타민C',steps:['연두부를 끓는 물에 1분간 데쳐 살균해주세요','애호박(껍질 제거)과 당근을 2~3mm로 잘게 다져주세요','냄비에 불린 쌀과 물을 넣고 죽을 끓여주세요','두부를 으깨 넣고 채소도 넣어 5분간 더 끓여주세요'],tip:'두부는 식물성 단백질의 보고! 부드러운 연두부를 사용하면 아이가 먹기 좋아요. 대두 알레르기가 없는지 확인 후 주세요.',tags:['단백질','채소'],allergy:['대두'],pref:['protein','veggie','easy'],iron:false},
+{name:'고구마단호박죽',emoji:'🍠',cat:'채소',ingredients:['고구마 25g','단호박 25g','불린 쌀 30g','물 180ml'],time:'20분',serving:'1회분 (약 150ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'비타민A, 식이섬유, 탄수화물',steps:['고구마와 단호박을 껍질 벗기고 1cm 크기로 썰어주세요','찜기에서 15분간 쪄서 부드럽게 만들어주세요','포크로 으깨되, 작은 알갱이가 남도록 해주세요','불린 쌀과 물로 죽을 끓인 후 으깬 고구마, 단호박을 넣고 5분간 끓여주세요'],tip:'자연 단맛이 있어 아이가 잘 먹어요! 단호박은 껍질이 단단하니 전자레인지에 2분 돌린 후 깎으면 편해요. 두 재료 모두 냉동 큐브로 만들어두면 활용도가 높아요.',tags:['채소','간편'],allergy:[],pref:['veggie','easy','new'],iron:false},
+{name:'소고기비타민죽',emoji:'🥦',cat:'단백질',ingredients:['소고기 안심 15g','브로콜리 꽃 15g','빨간 파프리카 10g','불린 쌀 30g','물 200ml'],time:'25분',serving:'1회분 (약 150ml)',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 비타민C, 베타카로틴, 단백질',steps:['소고기를 잘게 다져 참기름에 살짝 볶아주세요','브로콜리 꽃 부분을 데쳐서 잘게 다져주세요','파프리카를 씨 제거 후 잘게 다져주세요','불린 쌀과 물로 죽을 끓인 후 모든 재료를 넣고 5분간 끓여주세요'],tip:'파프리카의 비타민C가 소고기의 철분 흡수율을 2~3배 높여줘요! 빨간색 파프리카가 비타민C 함량이 가장 높아요. 다양한 색의 재료가 들어가 시각적으로도 아이가 흥미를 보여요.',tags:['철분','영양균형'],allergy:[],pref:['iron','balanced'],iron:true}
+],
+late:[
+{name:'소고기무른밥',emoji:'🍚',cat:'곡류',ingredients:['소고기 안심 25g','밥 80g (약 1/3공기)','당근 15g','양파 10g','참기름 1/2티스푼'],time:'15분',serving:'1회분',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 단백질, 비타민A, 탄수화물',steps:['소고기를 3~4mm 크기로 잘게 다져 참기름에 중불로 볶아주세요','당근, 양파를 3~4mm로 다져 함께 2분간 볶아주세요','밥을 넣고 물 3큰술을 추가해 약불에서 5분간 무르게 끓여주세요','숟가락으로 밥알을 살짝 으깨 아이가 먹기 좋은 농도로 조절해주세요'],tip:'후기부터는 무른밥 형태로 넘어가요! 숟가락에 담아 기울여도 흘러내리지 않는 정도가 적당해요. 참기름은 풍미를 더해주고 지용성 비타민 흡수를 도와요.',tags:['철분','단백질'],allergy:[],pref:['iron','protein','balanced'],iron:true},
+{name:'연두부달걀찜',emoji:'🥚',cat:'단백질',ingredients:['연두부 50g (1/3모)','달걀 1개','당근 10g','참기름 약간'],time:'15분',serving:'1회분 (2~3끼 나눠먹기 가능)',storage:'냉장 1일 (당일 소진 권장)',nutrition:'단백질, 칼슘, 철분',steps:['달걀을 그릇에 풀고 연두부를 넣어 포크로 으깨며 잘 섞어주세요','당근을 1~2mm로 곱게 다져 넣어주세요','물 2큰술을 추가하고 고루 섞어주세요','내열 용기에 담고 랩을 씌워 이쑤시개로 구멍을 3개 뚫은 뒤 찜기에서 중불 12분간 쪄주세요'],tip:'부드러운 식감으로 아이가 잘 먹어요! 랩에 구멍을 뚫어야 기포 없이 매끈하게 쪄져요. 전자레인지 사용 시 600W에서 2분 30초~3분이면 돼요.',tags:['단백질','간편'],allergy:['계란','대두'],pref:['protein','easy'],iron:false},
+{name:'닭안심채소무른밥',emoji:'🍗',cat:'단백질',ingredients:['닭안심 25g','애호박 20g','양파 10g','밥 80g','참기름 약간'],time:'15분',serving:'1회분',storage:'냉장 1일 / 냉동 2주',nutrition:'단백질, 비타민C, 탄수화물',steps:['닭안심을 4~5mm 크기로 다져 참기름에 볶아주세요','애호박(껍질 제거), 양파를 잘게 다져 함께 볶아주세요','밥과 물 2큰술을 넣고 약불에서 5분간 끓여주세요','숟가락으로 으깨며 농도를 조절해주세요'],tip:'닭안심은 닭가슴살보다 부드럽고 소화가 잘 돼요. 힘줄 부분만 제거하면 됩니다.',tags:['단백질','영양균형'],allergy:[],pref:['protein','balanced'],iron:false},
+{name:'감자치즈볼',emoji:'🧀',cat:'간식',ingredients:['감자 1개 (중간 크기)','모짜렐라 치즈 15g','당근 10g'],time:'20분',serving:'6~8개',storage:'냉장 2일 / 냉동 2주',nutrition:'탄수화물, 칼슘, 비타민A',steps:['감자를 삶아 뜨거울 때 으깨주세요','당근을 1~2mm로 곱게 다져 전자레인지에 1분 돌려주세요','으깬 감자에 당근과 잘게 자른 치즈를 넣고 섞어주세요','지름 2cm 정도로 동글게 빚어 팬에서 약불로 살짝 구워주세요'],tip:'손으로 잡고 먹는 핑거푸드로 좋아요! 자기주도 이유식(BLW)에 활용하세요. 남은 건 냉동해서 해동 후 팬에 다시 구우면 돼요.',tags:['간편','새로운맛'],allergy:['우유'],pref:['easy','new'],iron:false},
+{name:'시금치소고기진밥',emoji:'🥬',cat:'영양밥',ingredients:['소고기 20g','시금치 15g','당근 10g','밥 80g','참기름 1/2티스푼'],time:'15분',serving:'1회분',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 엽산, 비타민A, 단백질',steps:['소고기를 잘게 다져 참기름에 볶아주세요','시금치를 데쳐 찬물에 헹구고 물기 짜서 잘게 다져주세요','당근도 곱게 다져 소고기와 함께 볶아주세요','밥과 모든 재료를 섞어 참기름을 살짝 넣어주세요'],tip:'철분이 풍부한 시금치와 소고기의 꿀조합! 시금치의 비타민C가 소고기 철분 흡수를 도와줘요.',tags:['철분','채소'],allergy:[],pref:['iron','veggie','balanced'],iron:true},
+{name:'배도라지즙',emoji:'🍐',cat:'음료',ingredients:['배 1/2개','도라지 10g','물 300ml'],time:'35분',serving:'2~3회분',storage:'냉장 2일',nutrition:'비타민C, 사포닌, 수분',steps:['배를 깨끗이 씻어 씨를 제거하고 작게 썰어주세요','도라지를 손질해 쓴맛 제거를 위해 소금물에 10분 담가주세요','냄비에 배, 도라지, 물 300ml을 넣고 중불에서 끓여주세요','끓기 시작하면 약불로 줄여 25분간 더 끓인 후 체에 걸러주세요'],tip:'기침이나 감기 기운이 있을 때 좋아요! 도라지의 사포닌 성분이 기관지에 도움을 줘요. 쓴맛이 강하면 배 비율을 늘려주세요.',tags:['영양균형','간편'],allergy:[],pref:['balanced','easy'],iron:false}
+],
+complete:[
+{name:'소고기미역밥',time:'20분',serving:'1회분',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 칼슘, 요오드, 단백질',emoji:'🥩',cat:'영양밥',ingredients:['소고기','미역','쌀','참기름','간장 소량'],steps:['미역을 불려 잘게 다져주세요','소고기를 다져 참기름에 볶아주세요','미역을 넣고 함께 볶다가 밥을 넣어주세요','간장 1~2방울로 살짝 간해주세요'],tip:'미역은 칼슘과 요오드가 풍부해요!',tags:['철분','영양균형'],allergy:[],pref:['iron','balanced'],iron:true},
+{name:'야채달걀말이',time:'15분',serving:'6~8조각',storage:'냉장 1일',nutrition:'단백질, 비타민A, 엽산',emoji:'🥚',cat:'반찬',ingredients:['달걀','당근','양파','시금치'],steps:['채소를 아주 곱게 다져주세요','달걀을 풀어 채소와 섞어주세요','팬에 기름을 두르고 얇게 펴 말아주세요','한입 크기로 잘라주세요'],tip:'핑거푸드로 최고!',tags:['단백질','채소'],allergy:['계란'],pref:['protein','veggie','easy'],iron:false},
+{name:'닭가슴살완자',time:'20분',serving:'8~10개',storage:'냉장 2일 / 냉동 3주',nutrition:'단백질, 식이섬유',emoji:'🍗',cat:'반찬',ingredients:['닭가슴살','두부','당근','양파','밀가루 소량'],steps:['닭가슴살을 갈아주세요','두부를 으깨고 채소를 곱게 다져주세요','모든 재료를 섞어 동글게 빚어주세요','팬에서 노릇하게 구워주세요'],tip:'냉동 보관 가능! 미리 만들어두면 편해요.',tags:['단백질','간편'],allergy:['대두','밀'],pref:['protein','easy'],iron:false},
+{name:'채소리조또',time:'20분',serving:'1회분',storage:'냉장 1일',nutrition:'탄수화물, 칼슘, 비타민C',emoji:'🍚',cat:'영양밥',ingredients:['쌀','양파','파프리카','애호박','치즈','물'],steps:['양파를 다져 볶아주세요','파프리카, 애호박을 작게 썰어 넣어주세요','쌀과 물을 넣고 끓여주세요','치즈를 올려 녹여주세요'],tip:'다양한 색의 채소로 아이 흥미 UP!',tags:['채소','새로운맛'],allergy:['우유'],pref:['veggie','new'],iron:false},
+{name:'소고기버섯볶음밥',time:'15분',serving:'1회분',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 비타민D, 단백질',emoji:'🍄',cat:'영양밥',ingredients:['소고기','표고버섯','당근','쌀','참기름'],steps:['소고기를 잘게 다져 볶아주세요','버섯과 당근을 다져 함께 볶아주세요','밥을 넣고 참기름을 둘러 볶아주세요'],tip:'표고버섯은 비타민D가 풍부해요!',tags:['철분','단백질'],allergy:[],pref:['iron','protein','balanced'],iron:true},
+{name:'바나나오트밀팬케이크',time:'10분',serving:'4~5개',storage:'냉장 1일 / 냉동 2주',nutrition:'식이섬유, 칼륨, 단백질',emoji:'🥞',cat:'간식',ingredients:['바나나','오트밀','달걀','우유 소량'],steps:['바나나를 으깨주세요','오트밀, 달걀, 우유를 넣고 섞어주세요','팬에 작게 동그랗게 부쳐주세요'],tip:'자연 단맛! 설탕 없이도 맛있어요!',tags:['간편','새로운맛'],allergy:['계란','우유','밀'],pref:['easy','new'],iron:false}
+],
+toddler:[
+{name:'소고기덮밥',time:'15분',serving:'1회분',storage:'냉장 1일',nutrition:'철분, 단백질, 비타민A',emoji:'🥩',cat:'영양밥',ingredients:['소고기','양파','당근','애호박','간장','참기름','밥'],steps:['소고기를 채 썰어 간장에 밑간해주세요','양파, 당근, 애호박을 채 썰어주세요','팬에 소고기를 먼저 볶고 채소를 넣어주세요','밥 위에 올려주세요'],tip:'아이용은 간장을 어른 기준 1/3만!',tags:['철분','단백질'],allergy:['대두'],pref:['iron','protein','balanced'],iron:true},
+{name:'새우야채볶음밥',time:'15분',serving:'1회분',storage:'냉장 1일',nutrition:'단백질, 비타민C',emoji:'🦐',cat:'영양밥',ingredients:['새우','달걀','당근','양파','완두콩','밥','참기름'],steps:['새우를 잘게 다져주세요','채소를 작게 다져 볶아주세요','달걀 스크램블 후 밥을 넣어주세요','새우와 완두콩을 넣고 볶아주세요'],tip:'새우는 처음 줄 때 소량만!',tags:['단백질','영양균형'],allergy:['갑각류','계란'],pref:['protein','balanced','new'],iron:false},
+{name:'미니김밥',time:'25분',serving:'8~10줄',storage:'실온 당일 / 냉장 비추천',nutrition:'탄수화물, 단백질, 철분',emoji:'🍙',cat:'간식',ingredients:['밥','김','당근','시금치','달걀','참기름'],steps:['시금치를 데치고 당근을 채 썰어 볶아주세요','달걀을 얇게 부쳐주세요','김에 밥을 얇게 펴고 재료를 올려 말아주세요','아이 한입 크기로 잘라주세요'],tip:'나들이 도시락으로 최고!',tags:['영양균형','간편'],allergy:['계란'],pref:['balanced','easy'],iron:false},
+{name:'두부스테이크',time:'15분',serving:'4~6조각',storage:'냉장 2일',nutrition:'식물성 단백질, 칼슘',emoji:'🧈',cat:'반찬',ingredients:['두부','당근','양파','밀가루','간장 소량'],steps:['두부를 도톰하게 썰어 물기를 빼주세요','밀가루를 살짝 묻혀주세요','팬에 노릇하게 구워주세요','간장소스를 살짝 뿌려주세요'],tip:'겉바속부! 인기 반찬 1순위!',tags:['단백질','간편'],allergy:['대두','밀'],pref:['protein','easy'],iron:false},
+{name:'채소카레라이스',time:'20분',serving:'1~2회분',storage:'냉장 2일',nutrition:'비타민A, 탄수화물, 식이섬유',emoji:'🍛',cat:'영양밥',ingredients:['감자','당근','양파','완두콩','아기카레분말','밥'],steps:['감자, 당근, 양파를 깍둑썰기 해주세요','물을 넣고 부드럽게 끓여주세요','아기용 카레분말을 넣고 저어주세요','밥 위에 올려주세요'],tip:'꼭 아기용 카레분말을 사용하세요!',tags:['채소','새로운맛'],allergy:['밀'],pref:['veggie','new','easy'],iron:false},
+{name:'소고기미역국',time:'25분',serving:'2~3회분',storage:'냉장 2일 / 냉동 2주',nutrition:'철분, 칼슘, 요오드',emoji:'🍲',cat:'국',ingredients:['소고기','미역','참기름','간장 소량','물'],steps:['미역을 불려 잘게 썰어주세요','소고기를 다져 참기름에 볶아주세요','미역을 넣고 볶다가 물을 부어주세요','간장으로 살짝 간하고 끓여주세요'],tip:'칼슘이 풍부하고 아이도 잘 먹어요!',tags:['철분','영양균형'],allergy:[],pref:['iron','balanced'],iron:true}
+],
+kid:[
+{name:'불고기주먹밥',time:'20분',serving:'6~8개',storage:'냉장 1일 / 냉동 2주',nutrition:'철분, 단백질, 탄수화물',emoji:'🍙',cat:'영양밥',ingredients:['소고기','양파','당근','간장','참기름','밥','깨'],steps:['소고기를 잘게 썰어 양념해주세요','양파, 당근을 다져 함께 볶아주세요','밥과 불고기를 섞어주세요','동글게 주먹밥을 만들어주세요'],tip:'소풍 도시락으로 최고!',tags:['철분','단백질'],allergy:['대두'],pref:['iron','protein','easy'],iron:true},
+{name:'야채달걀볶음밥',time:'10분',serving:'1회분',storage:'냉장 1일',nutrition:'단백질, 비타민A, 탄수화물',emoji:'🍳',cat:'영양밥',ingredients:['달걀','당근','양파','완두콩','옥수수','밥','참기름'],steps:['채소를 작게 다져 볶아주세요','달걀을 스크램블해주세요','밥을 넣고 모든 재료와 볶아주세요'],tip:'냉장고 자투리 채소 활용!',tags:['영양균형','간편'],allergy:['계란'],pref:['balanced','easy'],iron:false},
+{name:'미니돈까스',time:'20분',serving:'6~8개',storage:'냉장 2일 / 냉동 3주 (튀김옷 입힌 상태)',nutrition:'단백질, 비타민B1',emoji:'🥩',cat:'반찬',ingredients:['돼지안심','밀가루','달걀','빵가루','식용유'],steps:['돼지안심을 얇게 펴 한입 크기로 잘라주세요','밀가루, 달걀, 빵가루 순으로 입혀주세요','팬에 기름을 넉넉히 두르고 구워주세요'],tip:'팬에 굽는 것이 더 건강해요!',tags:['단백질','새로운맛'],allergy:['계란','밀'],pref:['protein','new'],iron:false},
+{name:'크림파스타',time:'20분',serving:'1~2회분',storage:'냉장 1일 (면이 불으므로 빨리 소진)',nutrition:'탄수화물, 칼슘, 단백질',emoji:'🍝',cat:'영양밥',ingredients:['파스타면','우유','양파','브로콜리','닭가슴살','치즈'],steps:['파스타면을 삶아 짧게 잘라주세요','닭가슴살을 잘게 찢어주세요','양파, 브로콜리를 다져 볶아주세요','우유와 치즈로 크림소스를 만들어 섞어주세요'],tip:'면을 숟가락 길이로 잘라주면 편해요!',tags:['단백질','새로운맛'],allergy:['밀','우유'],pref:['protein','new'],iron:false},
+{name:'소고기장조림',time:'50분',serving:'5~7회분',storage:'냉장 5~7일 / 냉동 1개월',nutrition:'철분, 단백질, 아연',emoji:'🥩',cat:'반찬',ingredients:['소고기(홍두깨)','간장','메추리알','마늘','물'],steps:['소고기를 큰 덩어리로 삶아주세요','간장, 마늘, 물을 넣고 졸여주세요','메추리알을 삶아 함께 넣어주세요','식힌 후 잘게 찢어주세요'],tip:'냉장 일주일 보관! 만능 반찬!',tags:['철분','단백질'],allergy:['대두','계란'],pref:['iron','protein','easy'],iron:true},
+{name:'감자채볶음',time:'15분',serving:'2~3회분',storage:'냉장 3일',nutrition:'비타민C, 칼륨, 탄수화물',emoji:'🥔',cat:'반찬',ingredients:['감자','당근','참기름','소금 소량'],steps:['감자를 채 썰어 물에 담가 전분 빼주세요','당근도 채 썰어주세요','팬에 참기름을 두르고 볶아주세요','소금으로 살짝 간해주세요'],tip:'아삭한 식감! 도시락 인기 반찬!',tags:['채소','간편'],allergy:[],pref:['veggie','easy'],iron:false}
+]
+};
+function goStep(n){for(var i=0;i<=5;i++)document.getElementById('step'+i).className=(i===n)?'slide-in':'hidden';window.scrollTo(0,0);}
+function pickAge(a){curAge=a;goStep(1);}
+function togAllergy(el,name){
+if(name==='없음'){curAlrg=[];var bs=document.querySelectorAll('.bubble');for(var i=0;i<bs.length;i++)bs[i].className='bubble';el.className='bubble on';return;}
+var none=document.querySelector('.bubble');if(none)none.className='bubble';
+var idx=curAlrg.indexOf(name);
+if(idx>-1){curAlrg.splice(idx,1);el.className='bubble';}
+else{curAlrg.push(name);el.className='bubble on';}
+}
+function pickPref(p){curPref=p;goStep(3);setTimeout(function(){curResults=getRecs();renderResults();goStep(4);},1800);}
+function getRecs(){
+var pool=RECIPES[curAge]||[],out=[];
+for(var i=0;i<pool.length;i++){var r=pool[i],blocked=false;
+for(var a=0;a<curAlrg.length;a++){if(r.allergy.indexOf(curAlrg[a])>-1){blocked=true;break;}}
+if(blocked)continue;var sc=Math.random()*5;if(r.pref.indexOf(curPref)>-1)sc+=10;if(curPref==='iron'&&r.iron)sc+=5;out.push({r:r,sc:sc});}
+out.sort(function(a,b){return b.sc-a.sc;});var res=[];for(var j=0;j<Math.min(out.length,4);j++)res.push(out[j].r);return res;
+}
+function renderResults(){
+var bm={'철분':'badge-peach','단백질':'badge-sky','채소':'badge-mint','영양균형':'badge-lavender','간편':'badge-lavender','새로운맛':'badge-sky'};
+var h='<div class="slide-in"><h2 class="section-title">🎉 추천 완료!</h2>';
+h+='<p class="section-sub">'+AGE_LABELS[curAge]+'</p>';
+if(curAlrg.length>0)h+='<p class="section-sub" style="color:var(--coral-deep)">⚠️ '+curAlrg.join(', ')+' 제외</p>';
+if(curResults.length===0){h+='<div style="text-align:center;padding:30px 0"><div style="font-size:48px;margin-bottom:12px">😢</div><p style="font-size:15px;color:var(--brown-light)">알레르기 조건에 맞는 메뉴가 없어요.</p></div>';}
+else{for(var i=0;i<curResults.length;i++){var r=curResults[i];
+h+='<div class="result-card" onclick="showDetail('+i+')"><div class="result-top">';
+h+='<div class="result-icon">'+r.emoji+'</div><div><div class="result-name">'+r.name+'</div>';
+h+='<div class="result-meta">'+r.cat+' · 재료 '+r.ingredients.length+'가지'+(r.time?' · '+r.time:'')+'</div></div>';
+h+='<div class="result-arrow">→</div></div><div class="result-badges">';
+for(var t=0;t<r.tags.length;t++){var bc=bm[r.tags[t]]||'badge-mint';h+='<span class="badge '+bc+'">'+r.tags[t]+'</span>';}
+h+='</div></div>';}}
+h+='<button class="action-btn btn-coral" onclick="resetAll()">🔄 다시 추천받기</button></div>';
+document.getElementById('step4').innerHTML=h;
+}
+function showDetail(idx){
+var r=curResults[idx];
+var h='<div class="slide-in"><div class="detail-hero"><div class="detail-big-emoji">'+r.emoji+'</div>';
+h+='<div class="detail-title">'+r.name+'</div>';
+h+='<div class="detail-subtitle">'+AGE_LABELS[curAge]+' · '+r.cat+'</div></div>';
+// 조리정보 요약
+if(r.time||r.serving){
+h+='<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center">';
+if(r.time)h+='<span class="badge badge-peach" style="font-size:12px;padding:6px 14px">⏱ '+r.time+'</span>';
+if(r.serving)h+='<span class="badge badge-mint" style="font-size:12px;padding:6px 14px">🍽 '+r.serving+'</span>';
+h+='</div>';}
+h+='<div class="detail-block"><div class="block-title">🥘 재료</div><div class="ingredient-pills">';
+for(var i=0;i<r.ingredients.length;i++)h+='<span class="pill">'+r.ingredients[i]+'</span>';
+h+='</div></div>';
+h+='<div class="detail-block"><div class="block-title">👩‍🍳 만드는 법</div>';
+for(var s=0;s<r.steps.length;s++){h+='<div class="cook-step"><div class="cook-num">'+(s+1)+'</div><div class="cook-text">'+r.steps[s]+'</div></div>';}
+h+='</div>';
+// 영양정보
+if(r.nutrition){h+='<div class="detail-block"><div class="block-title">🌈 영양정보</div>';
+h+='<div style="font-size:13px;color:var(--brown-light);line-height:1.6">'+r.nutrition+'</div></div>';}
+// 보관법
+if(r.storage){h+='<div class="detail-block"><div class="block-title">🧊 보관법</div>';
+h+='<div style="font-size:13px;color:var(--brown-light);line-height:1.6">'+r.storage+'</div></div>';}
+h+='<div class="detail-block"><div class="block-title">💡 꿀팁</div><div class="tip-card">'+r.tip+'</div></div>';
+if(r.allergy.length>0){h+='<div class="detail-block"><div class="block-title">⚠️ 알레르기 주의</div>';
+h+='<div class="warn-card">이 레시피에는 <b>'+r.allergy.join(', ')+'</b>이 포함돼있어요. 처음엔 소량부터!</div></div>';}
+// 네이버 검색 버튼
+h+='<a href="https://search.naver.com/search.naver?query='+encodeURIComponent(r.name+' 이유식 레시피')+'" target="_blank" rel="noopener" style="display:block;width:100%;padding:16px;border-radius:16px;background:#03C75A;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:18px;box-shadow:0 4px 16px rgba(3,199,90,0.3);font-family:inherit;touch-action:manipulation">🔍 네이버에서 더 자세한 레시피 보기</a>';
+h+='<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(r.name+' 이유식 만들기')+'" target="_blank" rel="noopener" style="display:block;width:100%;padding:16px;border-radius:16px;background:#FF0000;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;box-shadow:0 4px 16px rgba(255,0,0,0.2);font-family:inherit;touch-action:manipulation">▶ 유튜브 영상 레시피 보기</a>';
+h+='<button class="action-btn btn-sky" style="margin-top:10px" onclick="goStep(4)">← 목록으로</button>';
+h+='<button class="back-link" onclick="resetAll()">처음부터 다시</button></div>';
+document.getElementById('step5').innerHTML=h;goStep(5);
+}
+function resetAll(){curAge='';curAlrg=[];curPref='';curResults=[];var bs=document.querySelectorAll('.bubble');for(var i=0;i<bs.length;i++)bs[i].className='bubble';goStep(0);}
+</script>
+</body>
+</html>
